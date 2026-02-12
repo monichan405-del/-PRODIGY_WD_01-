@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Navigation Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Menu Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #2c3e50;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+            .navbar.scrolled {
+                background-color: #1a252f;
+                padding: 10px 5%;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .logo:hover {
+                color: #3498db;
+            }
+
+            .logo i {
+                margin-right: 10px;
+                font-size: 2rem;
+            }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+            .nav-links li {
+                margin-left: 30px;
+            }
+
+            .nav-links a {
+                color: white;
+                text-decoration: none;
+                font-size: 1.1rem;
+                font-weight: 500;
+                padding: 8px 12px;
+                border-radius: 4px;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+                /* Hover effect for menu items */
+                .nav-links a:hover {
+                    background-color: #3498db;
+                    color: white;
+                    transform: translateY(-3px);
+                }
+
+                /* Active menu item */
+                .nav-links a.active {
+                    background-color: #3498db;
+                    color: white;
+                }
+
+                /* Underline effect on hover */
+                .nav-links a::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    width: 0;
+                    height: 3px;
+                    background-color: #3498db;
+                    transition: all 0.3s ease;
+                    transform: translateX(-50%);
+                }
+
+                .nav-links a:hover::after {
+                    width: 80%;
+                }
+
+        .navbar.scrolled .nav-links a::after {
+            background-color: #e74c3c;
+        }
+
+        /* Menu icon for mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+            .menu-toggle span {
+                width: 25px;
+                height: 3px;
+                background-color: white;
+                margin: 3px 0;
+                transition: 0.3s;
+            }
+
+        /* Main content styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .home {
+            background-color: #ecf0f1;
+            text-align: center;
+        }
+
+        .about {
+            background-color: #f9f9f9;
+        }
+
+        .services {
+            background-color: #ecf0f1;
+        }
+
+        .portfolio {
+            background-color: #f9f9f9;
+        }
+
+        .contact {
+            background-color: #ecf0f1;
+        }
+
+        /* Footer styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: #3498db;
+            width: 0%;
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: #2c3e50;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: all 0.4s ease;
+            }
+
+                .nav-links.active {
+                    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                }
+
+                .nav-links li {
+                    margin: 15px 0;
+                }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .navbar.scrolled .nav-links {
+                top: 60px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-code"></i>
+            NavMenu
+        </a>
+
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="container">
+        <section id="home" class="home">
+            <h1>Interactive Navigation Menu</h1>
+            <p>This is a demonstration of a fixed navigation menu that changes color and style when scrolling or hovering over menu items.</p>
+            <p>Scroll down to see the navigation bar change its appearance. Hover over menu items to see hover effects.</p>
+            <p><i class="fas fa-arrow-down"></i> Scroll Down <i class="fas fa-arrow-down"></i></p>
+        </section>
+
+        <section id="about" class="about">
+            <h2>About Us</h2>
+            <p>This navigation menu is built with HTML, CSS, and JavaScript. It features:</p>
+            <ul>
+                <li>Fixed positioning for visibility on all pages</li>
+                <li>Background color change on scroll</li>
+                <li>Interactive hover effects on menu items</li>
+                <li>Smooth transitions and animations</li>
+                <li>Responsive design for mobile devices</li>
+                <li>Active state highlighting for current section</li>
+            </ul>
+            <p>Try scrolling to see the navigation bar change from dark blue to a darker shade, and notice how the menu items change color when you hover over them.</p>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Our Services</h2>
+            <p>We specialize in creating interactive web components like this navigation menu. Our services include:</p>
+            <ul>
+                <li>Custom web development</li>
+                <li>Responsive design implementation</li>
+                <li>Interactive UI/UX elements</li>
+                <li>Performance optimization</li>
+                <li>Cross-browser compatibility</li>
+            </ul>
+            <p>The navigation menu above will change its appearance as you scroll through this page. Notice the scroll indicator at the top of the page that shows your progress.</p>
+        </section>
+
+        <section id="portfolio" class="portfolio">
+            <h2>Portfolio</h2>
+            <p>Check out some of our recent projects that feature interactive navigation elements:</p>
+            <ul>
+                <li>E-commerce site with animated cart icon</li>
+                <li>Blog platform with sticky navigation</li>
+                <li>Dashboard with collapsible sidebar</li>
+                <li>Landing page with parallax navigation</li>
+            </ul>
+            <p>Hover over the menu items to see the hover effect. Each item has a smooth color transition and a subtle underline animation.</p>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>If you'd like to implement a similar navigation menu for your website, feel free to reach out!</p>
+            <p>You can contact us at:
+            </p>
+            <p>Or call us at: (123) 456-7890</p>
+            <p>The navigation menu will remain fixed at the top of the page as you scroll, ensuring easy access to all sections at all times.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>Interactive Navigation Menu Demo &copy; 2023 | Scroll and hover to see effects</p>
+    </footer>
+
+    <script>
+        // Get DOM elements
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinksContainer = document.getElementById('navLinks');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        // Change navbar style on scroll
+        window.addEventListener('scroll', function() {
+        // Add/remove scrolled class based on scroll position
+        if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+        } else {
+        navbar.classList.remove('scrolled');
+        }
+
+        // Update scroll indicator
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        scrollIndicator.style.width = scrolled + "%";
+
+        // Update active nav link based on scroll position
+        updateActiveNavLink();
+        });
+
+        // Function to update active nav link based on scroll position
+        function updateActiveNavLink() {
+        const sections = document.querySelectorAll('section');
+        const scrollPos = window.scrollY + 100;
+
+        sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        const sectionId = section.getAttribute('id');
+
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+        navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${sectionId}`) {
+        link.classList.add('active');
+        }
+        });
+        }
+        });
+        }
+
+        // Add hover effect to nav links
+        navLinks.forEach(link => {
+        // Mouse enter event
+        link.addEventListener('mouseenter', function() {
+        this.style.backgroundColor = '#e74c3c';
+        this.style.color = '#fff';
+        });
+
+        // Mouse leave event
+        link.addEventListener('mouseleave', function() {
+        // Only reset if not active
+        if (!this.classList.contains('active')) {
+        this.style.backgroundColor = '';
+        this.style.color = '';
+        }
+        });
+        });
+
+        // Toggle mobile menu
+        menuToggle.addEventListener('click', function() {
+        navLinksContainer.classList.toggle('active');
+
+        // Animate menu toggle icon
+        const spans = menuToggle.querySelectorAll('span');
+        if (navLinksContainer.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+        } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+        }
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+        if (navLinksContainer.classList.contains('active')) {
+        navLinksContainer.classList.remove('active');
+
+        // Reset menu toggle icon
+        const spans = menuToggle.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+        }
+
+        // Update active link
+        navLinks.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+        });
+        });
+
+        // Initialize active link on page load
+        document.addEventListener('DOMContentLoaded', function() {
+        updateActiveNavLink();
+        });
+    </script>
+</body>
+</html>
